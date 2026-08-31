@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import math
-from typing import List, Optional, Tuple
 
 from hermes_neurovision.plugin import ThemePlugin
 from hermes_neurovision.theme_plugins import register
@@ -142,7 +141,8 @@ class AuroraBorealisPlugin(ThemePlugin):
 
     def react(self, event_kind, data):
         import random
-        from hermes_neurovision.plugin import ReactiveElement, Reaction
+
+        from hermes_neurovision.plugin import Reaction, ReactiveElement
         if event_kind == "agent_start" or event_kind == "session_resume":
             return Reaction(element=ReactiveElement.PULSE, intensity=0.8,
                            origin=(0.5, 0.5), color_key="bright", duration=2.0)
@@ -267,7 +267,8 @@ class NebulaNurseryPlugin(ThemePlugin):
 
     def react(self, event_kind, data):
         import random
-        from hermes_neurovision.plugin import ReactiveElement, Reaction
+
+        from hermes_neurovision.plugin import Reaction, ReactiveElement
         if event_kind == "agent_start":
             return Reaction(element=ReactiveElement.PULSE, intensity=0.9,
                            origin=(0.5, 0.5), color_key="bright", duration=2.5)
@@ -417,7 +418,8 @@ class BinaryRainPlugin(ThemePlugin):
 
     def react(self, event_kind, data):
         import random
-        from hermes_neurovision.plugin import ReactiveElement, Reaction
+
+        from hermes_neurovision.plugin import Reaction, ReactiveElement
         if event_kind == "llm_chunk" or event_kind == "llm_start":
             return Reaction(element=ReactiveElement.STREAM, intensity=0.6,
                            origin=(0.0, random.random()), color_key="accent", duration=1.0)
@@ -633,8 +635,7 @@ class WormholePlugin(ThemePlugin):
 
 
     def react(self, event_kind, data):
-        import random
-        from hermes_neurovision.plugin import ReactiveElement, Reaction
+        from hermes_neurovision.plugin import Reaction, ReactiveElement
         if event_kind == "agent_start" or event_kind == "session_resume":
             return Reaction(element=ReactiveElement.PULSE, intensity=1.0,
                            origin=(0.5, 0.5), color_key="bright", duration=3.0)
